@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markify - Batch Image Watermarker</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background decorative glows -->
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div>
+                    <h1>Markify</h1>
+                    <p class="tagline">Premium Batch Image Watermarking</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-demo" class="btn btn-secondary">
+                    <i class="fa-solid fa-flask"></i> Load Demo Data
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Sidebar / Control Panel -->
+            <section class="controls-sidebar">
+                <div class="sidebar-scroll-area">
+                    <!-- Card 1: Logo Settings -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="step-num">1</span>
+                            <h2>Watermark Logo</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="dropzone" id="logo-dropzone">
+                                <input type="file" id="logo-input" accept="image/png, image/jpeg, image/webp, image/svg+xml" class="file-input">
+                                <div class="dropzone-content" id="logo-dropzone-content">
+                                    <i class="fa-solid fa-image-portrait upload-icon"></i>
+                                    <p class="primary-text">Drag logo or <span>browse</span></p>
+                                    <p class="secondary-text">PNG, SVG, or JPG (transparency supported)</p>
+                                </div>
+                                <div class="logo-preview-container hidden" id="logo-preview-container">
+                                    <img id="logo-preview-img" src="" alt="Logo Preview">
+                                    <button id="btn-remove-logo" class="btn-circle btn-danger" title="Remove logo">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Source Images Upload -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="step-num">2</span>
+                            <h2>Source Images</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="dropzone" id="images-dropzone">
+                                <input type="file" id="images-input" accept="image/png, image/jpeg, image/webp" multiple class="file-input">
+                                <div class="dropzone-content">
+                                    <i class="fa-solid fa-images upload-icon"></i>
+                                    <p class="primary-text">Drag source images or <span>browse</span></p>
+                                    <p class="secondary-text">PNG, JPG, WebP (select multiple)</p>
+                                </div>
+                            </div>
+                            <div class="file-info-bar hidden" id="images-info-bar">
+                                <span id="images-count-text">0 images loaded</span>
+                                <button id="btn-clear-images" class="btn-text">Clear All</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Watermark Adjustments -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="step-num">3</span>
+                            <h2>Placement & Design</h2>
+                        </div>
+                        <div class="card-body controls-body">
+                            <!-- Position Selector Grid -->
+                            <div class="control-group">
+                                <label class="control-label">Position</label>
+                                <div class="position-grid">
+                                    <button class="pos-btn" data-position="top-left" title="Top Left">
+                                        <div class="dot tl"></div>
+                                    </button>
+                                    <button class="pos-btn" data-position="top-center" title="Top Center">
+                                        <div class="dot tc"></div>
+                                    </button>
+                                    <button class="pos-btn active" data-position="top-right" title="Top Right">
+                                        <div class="dot tr"></div>
+                                    </button>
+                                    <button class="pos-btn" data-position="center-left" title="Center Left">
+                                        <div class="dot cl"></div>
+                                    </button>
+                                    <button class="pos-btn" data-position="center" title="Center">
+                                        <div class="dot c"></div>
+                                    </button>
+                                    <button class="pos-btn" data-position="center-right" title="Center Right">
+                                        <div class="dot cr"></div>
+                                    </button>
+                                    <button class="pos-btn" data-position="bottom-left" title="Bottom Left">
+                                        <div class="dot bl"></div>
+                                    </button>
+                                    <button class="pos-btn" data-position="bottom-center" title="Bottom Center">
+                                        <div class="dot bc"></div>
+                                    </button>
+                                    <button class="pos-btn" data-position="bottom-right" title="Bottom Right">
+                                        <div class="dot br"></div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Size Slider -->
+                            <div class="control-group">
+                                <div class="control-label-wrapper">
+                                    <label for="range-size" class="control-label">Logo Size</label>
+                                    <span class="val-display" id="val-size">15%</span>
+                                </div>
+                                <input type="range" id="range-size" min="5" max="60" value="15" class="custom-range">
+                                <span class="range-helper">Relative to image width</span>
+                            </div>
+
+                            <!-- Opacity Slider -->
+                            <div class="control-group">
+                                <div class="control-label-wrapper">
+                                    <label for="range-opacity" class="control-label">Opacity</label>
+                                    <span class="val-display" id="val-opacity">80%</span>
+                                </div>
+                                <input type="range" id="range-opacity" min="10" max="100" value="80" class="custom-range">
+                            </div>
+
+                            <!-- Margin Slider -->
+                            <div class="control-group">
+                                <div class="control-label-wrapper">
+                                    <label for="range-margin" class="control-label">Margin</label>
+                                    <span class="val-display" id="val-margin">3%</span>
+                                </div>
+                                <input type="range" id="range-margin" min="0" max="15" value="3" class="custom-range">
+                                <span class="range-helper">Distance from borders</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Global Action Bar -->
+                <div class="sidebar-actions">
+                    <button id="btn-download-all" class="btn btn-primary btn-full" disabled>
+                        <i class="fa-solid fa-file-zipper"></i> Download All (ZIP)
+                    </button>
+                </div>
+            </section>
+
+            <!-- Preview Panel -->
+            <section class="preview-panel">
+                <div class="section-title-bar">
+                    <h2>Live Previews</h2>
+                    <div class="preview-stats" id="preview-stats-bar">
+                        <span class="badge" id="badge-count">0 Images</span>
+                        <span class="badge badge-success hidden" id="badge-logo">Logo Active</span>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="previews-empty-state">
+                    <div class="empty-state-visual">
+                        <div class="floating-bubble bubble-1"><i class="fa-solid fa-image"></i></div>
+                        <div class="floating-bubble bubble-2"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div class="floating-bubble bubble-3"><i class="fa-solid fa-stamp"></i></div>
+                        <i class="fa-solid fa-images main-empty-icon"></i>
+                    </div>
+                    <h3>Start watermarking</h3>
+                    <p>Upload a logo and some source images (or load the demo) to see beautiful hardware-accelerated previews in real-time.</p>
+                    <button id="btn-empty-demo" class="btn btn-secondary btn-sm">
+                        <i class="fa-solid fa-flask"></i> Try with Demo Data
+                    </button>
+                </div>
+
+                <!-- Preview Grid -->
+                <div class="preview-grid hidden" id="preview-grid">
+                    <!-- Cards will be injected by JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Fullscreen Inspector Modal -->
+    <div class="modal hidden" id="inspector-modal">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Compare Images</h3>
+                <button id="btn-close-modal" class="btn-circle btn-close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="comparison-container">
+                    <div class="comparison-pane">
+                        <span class="pane-label">Original</span>
+                        <div class="pane-img-wrapper">
+                            <img id="modal-original-img" src="" alt="Original Image">
+                        </div>
+                    </div>
+                    <div class="comparison-pane">
+                        <span class="pane-label label-watermarked">Watermarked</span>
+                        <div class="pane-img-wrapper">
+                            <canvas id="modal-watermarked-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <span class="modal-dim" id="modal-dimensions">1920 x 1080 px</span>
+                <button id="btn-modal-download" class="btn btn-primary">
+                    <i class="fa-solid fa-download"></i> Download This Image
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Progress Toast -->
+    <div class="toast hidden" id="progress-toast">
+        <div class="toast-content">
+            <i class="fa-solid fa-circle-notch fa-spin toast-icon"></i>
+            <div class="toast-text-area">
+                <h4 id="toast-title">Generating ZIP...</h4>
+                <div class="progress-bar-wrapper">
+                    <div class="progress-bar-fill" id="toast-progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
